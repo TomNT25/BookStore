@@ -1,0 +1,10 @@
+[
+  { "name": "NXB Trẻ", "address": "161B Lý Chính Thắng, Q.3, TP.HCM", "website": "https://nxbtre.com.vn", "contactEmail": "info@nxbtre.com.vn", "foundedYear": 1981, "description": "Nhà xuất bản hàng đầu Việt Nam chuyên xuất bản sách văn học, thiếu nhi và khoa học." },
+  { "name": "NXB Kim Đồng", "address": "55 Quang Trung, Hai Bà Trưng, Hà Nội", "website": "https://nxbkimdong.com.vn", "contactEmail": "info@nxbkimdong.com.vn", "foundedYear": 1957, "description": "Chuyên xuất bản sách thiếu nhi, truyện tranh và giáo dục." },
+  { "name": "NXB Tổng hợp TP.HCM", "address": "62 Nguyễn Thị Minh Khai, Q.1, TP.HCM", "website": "https://nxbhcm.com.vn", "contactEmail": "contact@nxbhcm.com.vn", "foundedYear": 1975, "description": "Xuất bản sách lý luận chính trị, văn học và khoa học xã hội." },
+  { "name": "NXB Văn Học", "address": "18 Nguyễn Trường Tộ, Ba Đình, Hà Nội", "website": "https://nxbvanhoc.com.vn", "contactEmail": "nxbvh@gmail.com", "foundedYear": 1957, "description": "Chuyên xuất bản tác phẩm văn học trong nước và dịch thuật nước ngoài." },
+  { "name": "Alphabooks", "address": "34 Đinh Lễ, Hoàn Kiếm, Hà Nội", "website": "https://alphabooks.vn", "contactEmail": "hello@alphabooks.vn", "foundedYear": 2005, "description": "Đơn vị xuất bản sách kinh doanh, self-help và phát triển bản thân hàng đầu." },
+  { "name": "Đinh Tị Books", "address": "38 Ngô Thì Nhậm, Hà Nội", "website": "https://dinhtibooks.com.vn", "contactEmail": "info@dinhtibooks.vn", "foundedYear": 2010, "description": "Chuyên sách thiếu nhi, văn học và khoa học phổ thông." },
+  { "name": "Thái Hà Books", "address": "6 Thái Hà, Đống Đa, Hà Nội", "website": "https://thaihabooks.com", "contactEmail": "books@thaihabooks.com", "foundedYear": 2006, "description": "Sách kinh doanh, kỹ năng sống và phát triển bản thân." },
+  { "name": "First News - Trí Việt", "address": "11H Nguyễn Thị Minh Khai, Q.1, TP.HCM", "website": "https://firstnews.com.vn", "contactEmail": "info@firstnews.com.vn", "foundedYear": 1997, "description": "Xuất bản sách học ngoại ngữ, kỹ năng sống và sách thiếu nhi." }
+]

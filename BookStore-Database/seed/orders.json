@@ -1,0 +1,66 @@
+[
+  {
+    "orderCode": "ORD-20240501-001",
+    "customer": { "name": "Trần Minh Khoa", "email": "khoa.tran@gmail.com", "phone": "0901234567" },
+    "items": [
+      { "title": "Nhà Giả Kim", "quantity": 1, "unitPrice": 85000 },
+      { "title": "Đắc Nhân Tâm", "quantity": 2, "unitPrice": 79000 }
+    ],
+    "totalAmount": 243000,
+    "status": "delivered",
+    "createdAt": "2024-05-01T10:30:00Z",
+    "shippingAddress": { "street": "123 Nguyễn Trãi", "ward": "Phường 2", "district": "Quận 5", "city": "TP.HCM" },
+    "paymentMethod": "COD"
+  },
+  {
+    "orderCode": "ORD-20240502-002",
+    "customer": { "name": "Nguyễn Thị Lan", "email": "lan.nguyen@yahoo.com", "phone": "0912345678" },
+    "items": [
+      { "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh", "quantity": 1, "unitPrice": 95000 }
+    ],
+    "totalAmount": 95000,
+    "status": "shipped",
+    "createdAt": "2024-05-02T14:15:00Z",
+    "shippingAddress": { "street": "45 Lê Lợi", "ward": "Phường Bến Nghé", "district": "Quận 1", "city": "TP.HCM" },
+    "paymentMethod": "Banking"
+  },
+  {
+    "orderCode": "ORD-20240503-003",
+    "customer": { "name": "Lê Văn Đức", "email": "duc.le@hotmail.com", "phone": "0923456789" },
+    "items": [
+      { "title": "Rừng Nauy", "quantity": 1, "unitPrice": 110000 },
+      { "title": "Cha Giàu Cha Nghèo", "quantity": 1, "unitPrice": 92000 },
+      { "title": "1984", "quantity": 1, "unitPrice": 98000 }
+    ],
+    "totalAmount": 300000,
+    "status": "confirmed",
+    "createdAt": "2024-05-03T09:45:00Z",
+    "shippingAddress": { "street": "78 Hoàng Diệu", "ward": "Phường 10", "district": "Quận 4", "city": "TP.HCM" },
+    "paymentMethod": "Momo"
+  },
+  {
+    "orderCode": "ORD-20240504-004",
+    "customer": { "name": "Phạm Thị Mai", "email": "mai.pham@gmail.com", "phone": "0934567890" },
+    "items": [
+      { "title": "Dế Mèn Phiêu Lưu Ký", "quantity": 3, "unitPrice": 65000 }
+    ],
+    "totalAmount": 195000,
+    "status": "pending",
+    "createdAt": "2024-05-04T16:20:00Z",
+    "shippingAddress": { "street": "12 Bà Triệu", "ward": "Phường Hàng Bài", "district": "Hoàn Kiếm", "city": "Hà Nội" },
+    "paymentMethod": "COD"
+  },
+  {
+    "orderCode": "ORD-20240505-005",
+    "customer": { "name": "Hoàng Minh Tuấn", "email": "tuan.hoang@gmail.com", "phone": "0945678901" },
+    "items": [
+      { "title": "Những Người Khốn Khổ", "quantity": 1, "unitPrice": 145000 },
+      { "title": "Chí Phèo", "quantity": 1, "unitPrice": 55000 }
+    ],
+    "totalAmount": 200000,
+    "status": "cancelled",
+    "createdAt": "2024-05-05T11:10:00Z",
+    "shippingAddress": { "street": "34 Đinh Tiên Hoàng", "ward": "Phường Đa Kao", "district": "Quận 1", "city": "TP.HCM" },
+    "paymentMethod": "Banking"
+  }
+]

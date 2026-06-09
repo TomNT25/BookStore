@@ -1,0 +1,12 @@
+[
+  { "name": "Văn Học", "slug": "van-hoc", "description": "Tiểu thuyết, truyện ngắn, thơ ca trong nước và dịch thuật", "parentCategory": null, "icon": "📚" },
+  { "name": "Khoa Học - Kỹ Thuật", "slug": "khoa-hoc-ky-thuat", "description": "Sách khoa học tự nhiên, công nghệ thông tin, kỹ thuật", "parentCategory": null, "icon": "🔬" },
+  { "name": "Kinh Tế - Kinh Doanh", "slug": "kinh-te-kinh-doanh", "description": "Sách quản trị, marketing, khởi nghiệp, tài chính", "parentCategory": null, "icon": "💼" },
+  { "name": "Kỹ Năng Sống", "slug": "ky-nang-song", "description": "Phát triển bản thân, tư duy tích cực, lãnh đạo", "parentCategory": null, "icon": "🌟" },
+  { "name": "Thiếu Nhi", "slug": "thieu-nhi", "description": "Truyện tranh, truyện cổ tích, sách giáo dục cho trẻ em", "parentCategory": null, "icon": "🎈" },
+  { "name": "Lịch Sử - Địa Lý", "slug": "lich-su-dia-ly", "description": "Lịch sử Việt Nam, lịch sử thế giới, địa lý", "parentCategory": null, "icon": "🗺️" },
+  { "name": "Tâm Lý - Xã Hội", "slug": "tam-ly-xa-hoi", "description": "Tâm lý học, xã hội học, triết học", "parentCategory": null, "icon": "🧠" },
+  { "name": "Ngoại Ngữ", "slug": "ngoai-ngu", "description": "Học tiếng Anh, Nhật, Hàn, Trung và các ngoại ngữ khác", "parentCategory": null, "icon": "🌍" },
+  { "name": "Giáo Khoa - Tham Khảo", "slug": "giao-khoa-tham-khao", "description": "Sách giáo khoa, sách tham khảo cho học sinh sinh viên", "parentCategory": null, "icon": "🎓" },
+  { "name": "Nghệ Thuật - Nhiếp Ảnh", "slug": "nghe-thuat-nhiep-anh", "description": "Hội họa, âm nhạc, thiết kế, nhiếp ảnh", "parentCategory": null, "icon": "🎨" }
+]
