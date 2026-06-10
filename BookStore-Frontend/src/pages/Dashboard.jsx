@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getDashboardStats } from '../services/api';
+import { getDashboardStats, getCustomerSegmentation } from '../services/api';
 import { Book, ShoppingCart, Users, DollarSign, TrendingUp, Activity, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -35,20 +35,24 @@ const QuickActionCard = ({ title, description, to, bgColor, textColor }) => (
 
 const Dashboard = () => {
   const [stats, setStats] = useState({ TotalBooks: 0, TotalOrders: 0, TotalCustomers: 0, TotalRevenue: 0 });
+  const [segments, setSegments] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => { fetchStats(); }, []);
 
   const fetchStats = async () => {
     try {
       const response = await getDashboardStats();
       setStats(response.data);
+      
+      const segResponse = await getCustomerSegmentation();
+      setSegments(segResponse.data);
     } catch (error) {
       console.error("Lỗi khi tải thống kê:", error);
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => { fetchStats(); }, []);
 
   const formatCurrency = (value) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value || 0);
 
@@ -74,11 +78,9 @@ const Dashboard = () => {
         <div className="relative z-10 flex justify-between items-center">
           <div>
             <h2 className="text-3xl font-extrabold mb-3 flex items-center">
-              Chào mừng trở lại, Admin! <span className="ml-2 animate-bounce origin-bottom text-4xl">👋</span>
+              Chào mừng trở lại, Nhóm 9! 
             </h2>
-            <p className="text-indigo-50 max-w-xl text-lg leading-relaxed opacity-90">
-              Hệ thống đang hoạt động trơn tru. Hôm nay là một ngày tuyệt vời để theo dõi doanh số và phát triển nhà sách của bạn.
-            </p>
+          
           </div>
           <div className="hidden lg:block bg-white/20 backdrop-blur-md p-4 rounded-2xl border border-white/30 shadow-xl">
             <p className="text-sm font-semibold uppercase tracking-wider text-indigo-50 mb-1">Cập nhật lúc</p>
@@ -88,16 +90,7 @@ const Dashboard = () => {
       </div>
       
       {/* Statistics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-        <StatCard title="Tổng số sách" value={stats.TotalBooks} icon={Book} 
-          colorClass="bg-blue-500" gradientClass="bg-gradient-to-br from-blue-500 to-cyan-400" trend={12} />
-        <StatCard title="Đơn hàng" value={stats.TotalOrders} icon={ShoppingCart} 
-          colorClass="bg-emerald-500" gradientClass="bg-gradient-to-br from-emerald-500 to-teal-400" trend={8} />
-        <StatCard title="Khách hàng" value={stats.TotalCustomers} icon={Users} 
-          colorClass="bg-violet-500" gradientClass="bg-gradient-to-br from-violet-500 to-purple-400" trend={24} />
-        <StatCard title="Doanh thu" value={formatCurrency(stats.TotalRevenue)} icon={DollarSign} 
-          colorClass="bg-amber-500" gradientClass="bg-gradient-to-br from-amber-500 to-orange-400" trend={18} />
-      </div>
+     
 
       {/* Quick Actions & Info */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -111,9 +104,21 @@ const Dashboard = () => {
               <div className="w-2 h-2 rounded-full bg-emerald-500 mr-4 animate-pulse"></div>
               <p className="text-gray-600 font-medium">Kết nối CSDL MongoDB Atlas <span className="text-emerald-600 font-bold ml-2">Thành công</span></p>
             </div>
-            <div className="flex items-center p-4 bg-gray-50 rounded-2xl hover:bg-indigo-50 transition-colors">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 mr-4 animate-pulse"></div>
-              <p className="text-gray-600 font-medium">Trạng thái API Backend <span className="text-emerald-600 font-bold ml-2">Đang chạy (Port 5151)</span></p>
+            
+            <div className="mt-8">
+              <h4 className="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">Phân cụm Khách hàng (K-Means)</h4>
+              <div className="grid grid-cols-2 gap-4">
+                {["Tiềm năng", "Cần chăm sóc"].map(name => {
+                  const count = segments.filter(s => s.ClusterName === name).length;
+                  const color = name === "Tiềm năng" ? "blue" : "amber";
+                  return (
+                    <div key={name} className={`p-4 rounded-2xl bg-${color}-50 border border-${color}-100`}>
+                      <p className={`text-xs font-bold text-${color}-600 uppercase`}>{name}</p>
+                      <p className={`text-2xl font-black text-${color}-700`}>{count}</p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

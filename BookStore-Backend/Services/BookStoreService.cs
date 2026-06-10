@@ -90,4 +90,114 @@ public class BookStoreService
             TotalRevenue = totalRevenue
         };
     }
+
+    public async Task<List<CustomerSegmentationResult>> GetCustomerSegmentationAsync()
+    {
+        var orders = await _ordersCollection.Find(_ => true).ToListAsync();
+        var customers = await _customersCollection.Find(_ => true).ToListAsync();
+
+        if (customers.Count == 0) return new List<CustomerSegmentationResult>();
+
+        // 1. Tính toán RFM
+        var rfmData = customers.Select(c => {
+            var customerOrders = orders.Where(o => o.Customer.Email == c.Email).ToList();
+            double recency = 365; 
+            double frequency = customerOrders.Count;
+            double monetary = (double)customerOrders.Sum(o => o.TotalAmount);
+
+            if (customerOrders.Any())
+            {
+                var lastOrderDate = customerOrders.Max(o => o.CreatedAt);
+                recency = (DateTime.UtcNow - lastOrderDate).TotalDays;
+            }
+
+            return new RFMPoint {
+                CustomerId = c.Id!,
+                CustomerName = c.Name,
+                Recency = recency,
+                Frequency = frequency,
+                Monetary = monetary
+            };
+        }).ToList();
+
+        var clusters = RunKMeans(rfmData, 2);
+
+        double avgMonetary = rfmData.Any() ? rfmData.Average(p => p.Monetary) : 0;
+
+        return clusters.Select(p => {
+            string clusterName;
+            string color;
+
+            if (p.Monetary > 0 && p.Monetary >= avgMonetary) { clusterName = "Tiềm năng"; color = "blue"; }
+            else { clusterName = "Cần chăm sóc"; color = "amber"; }
+
+            return new CustomerSegmentationResult {
+                CustomerId = p.CustomerId,
+                ClusterName = clusterName,
+                ClusterColor = color,
+                Recency = Math.Round(p.Recency, 1),
+                Frequency = p.Frequency,
+                Monetary = p.Monetary
+            };
+        }).ToList();
+    }
+
+    private List<RFMPoint> RunKMeans(List<RFMPoint> data, int k)
+    {
+        if (data.Count < k) return data;
+
+        Random rand = new Random(42);
+        var centroids = data.OrderBy(x => rand.Next()).Take(k).Select(p => new { p.Recency, p.Frequency, p.Monetary }).ToList();
+
+        bool changed = true;
+        int maxIterations = 100;
+        int iter = 0;
+
+        while (changed && iter < maxIterations)
+        {
+            changed = false;
+            iter++;
+
+            foreach (var p in data)
+            {
+                int bestCluster = 0;
+                double minDistance = double.MaxValue;
+
+                for (int i = 0; i < k; i++)
+                {
+                    double dR = (p.Recency - centroids[i].Recency) / 365.0;
+                    double dF = (p.Frequency - centroids[i].Frequency) / 10.0;
+                    double dM = (p.Monetary - centroids[i].Monetary) / 1000000.0;
+                    double dist = Math.Sqrt(dR * dR + dF * dF + dM * dM);
+
+                    if (dist < minDistance)
+                    {
+                        minDistance = dist;
+                        bestCluster = i;
+                    }
+                }
+
+                if (p.Cluster != bestCluster)
+                {
+                    p.Cluster = bestCluster;
+                    changed = true;
+                }
+            }
+
+            for (int i = 0; i < k; i++)
+            {
+                var clusterPoints = data.Where(p => p.Cluster == i).ToList();
+                if (clusterPoints.Any())
+                {
+                    centroids[i] = new {
+                        Recency = clusterPoints.Average(p => p.Recency),
+                        Frequency = clusterPoints.Average(p => p.Frequency),
+                        Monetary = clusterPoints.Average(p => p.Monetary)
+                    };
+                }
+            }
+        }
+
+        return data;
+    }
 }
