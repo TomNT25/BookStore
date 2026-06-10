@@ -49,3 +49,4 @@ H:\DataMining\FinalProject\BookStore-Backend\bin\Debug\net8.0\Swashbuckle.AspNet
 H:\DataMining\FinalProject\BookStore-Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 H:\DataMining\FinalProject\BookStore-Backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 H:\DataMining\FinalProject\BookStore-Backend\obj\Debug\net8.0\BookStore-Backend.MvcApplicationPartsAssemblyInfo.cs
+H:\DataMining\FinalProject\BookStore-Backend\obj\Debug\net8.0\BookStore-Backend.sourcelink.json
