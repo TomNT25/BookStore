@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate, Outlet, Navigate } from 'react-router-dom';
 import { LayoutDashboard, Book, Users, ShoppingCart, Tags, Library, PenTool, LogOut } from 'lucide-react';
 
 import Dashboard from './pages/Dashboard';
@@ -40,18 +40,18 @@ const AdminLayout = () => {
           <h1 className="text-xl font-bold text-gray-800">BookStore Admin</h1>
         </div>
         <nav className="mt-6">
-          <SidebarItem icon={LayoutDashboard} text="Dashboard" to="/" />
-          <SidebarItem icon={Library} text="Sách" to="/books" />
-          <SidebarItem icon={ShoppingCart} text="Đơn hàng" to="/orders" />
-          <SidebarItem icon={Users} text="Khách hàng" to="/customers" />
-          <SidebarItem icon={Tags} text="Thể loại" to="/categories" />
-          <SidebarItem icon={PenTool} text="Tác giả" to="/authors" />
+          <SidebarItem icon={LayoutDashboard} text="Dashboard" to="/admin" />
+          <SidebarItem icon={Library} text="Sách" to="/admin/books" />
+          <SidebarItem icon={ShoppingCart} text="Đơn hàng" to="/admin/orders" />
+          <SidebarItem icon={Users} text="Khách hàng" to="/admin/customers" />
+          <SidebarItem icon={Tags} text="Thể loại" to="/admin/categories" />
+          <SidebarItem icon={PenTool} text="Tác giả" to="/admin/authors" />
           
           <div className="mt-8 pt-8 border-t border-gray-200">
             <button 
               onClick={() => {
                 localStorage.removeItem('adminToken');
-                navigate('/admin/login');
+                navigate('/store');
               }}
               className="flex items-center px-6 py-3 text-red-600 hover:bg-red-50 w-full transition-colors"
             >
@@ -62,7 +62,6 @@ const AdminLayout = () => {
         </nav>
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 overflow-y-auto">
         <header className="h-16 bg-white shadow-sm flex items-center justify-between px-8">
           <h2 className="text-xl font-semibold text-gray-800">Quản trị hệ thống</h2>
@@ -83,6 +82,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Default Route */}
+        <Route path="/" element={<Navigate to="/store" replace />} />
+
         {/* Public Routes */}
         <Route path="/store" element={<StoreFront />} />
         <Route path="/store/login" element={<Login />} />
@@ -93,7 +95,7 @@ function App() {
         {/* Admin Routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
         
-        <Route path="/" element={<AdminProtectedRoute><AdminLayout /></AdminProtectedRoute>}>
+        <Route path="/admin" element={<AdminProtectedRoute><AdminLayout /></AdminProtectedRoute>}>
           <Route index element={<Dashboard />} />
           <Route path="books" element={<Books />} />
           <Route path="categories" element={<Categories />} />

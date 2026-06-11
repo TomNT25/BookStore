@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getBooks } from '../services/api';
+import { getBooks, getCategories } from '../services/api';
 import { ShoppingCart, Search, Image as ImageIcon, LogOut, User, X, Star, Tag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -25,6 +25,8 @@ const StoreFront = () => {
   const [user, setUser] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedBook, setSelectedBook] = useState(null);
   const navigate = useNavigate();
 
@@ -43,8 +45,18 @@ const StoreFront = () => {
     }
   };
 
+  const fetchCategories = async () => {
+    try {
+      const res = await getCategories();
+      setCategories(res.data);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   useEffect(() => {
     fetchBooks();
+    fetchCategories();
     const savedCart = localStorage.getItem('storeCart');
     if (savedCart) {
       setCart(JSON.parse(savedCart));
@@ -85,7 +97,11 @@ const StoreFront = () => {
     setCart(cart.filter(item => item.Id !== bookId));
   };
 
-  const filterBooks = books.filter(b => b.Title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filterBooks = books.filter(b => {
+    const matchesSearch = b.Title.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = !selectedCategory || b.Category?.Name === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
   const totalItems = cart.reduce((sum, item) => sum + item.Quantity, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.Price * item.Quantity, 0);
 
@@ -143,7 +159,34 @@ const StoreFront = () => {
       </header>
 
       <main className="flex-1 max-w-7xl mx-auto px-4 py-8 w-full">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">Sách Nổi Bật</h2>
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+          <h2 className="text-2xl font-black text-gray-900">Sách Nổi Bật</h2>
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+            <button
+              onClick={() => setSelectedCategory(null)}
+              className={`px-4 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                !selectedCategory 
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100' 
+                  : 'bg-white text-gray-600 border border-gray-100 hover:border-indigo-200'
+              }`}
+            >
+              Tất cả
+            </button>
+            {categories.map(cat => (
+              <button
+                key={cat.Id}
+                onClick={() => setSelectedCategory(cat.Name)}
+                className={`px-4 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                  selectedCategory === cat.Name 
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-100' 
+                    : 'bg-white text-gray-600 border border-gray-100 hover:border-indigo-200'
+                }`}
+              >
+                {cat.Name}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
           {filterBooks.map(book => (
             <div

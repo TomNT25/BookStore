@@ -42,4 +42,7 @@ export const updateOrderStatus = (id, status) => api.put(`/orders/${id}/status`,
 
 export const getCustomerSegmentation = () => api.get('/analysis/segmentation');
 
+export const registerUser = (data) => api.post('/users/register', data);
+export const loginUser = (data) => api.post('/users/login', data);
+
 export default api;

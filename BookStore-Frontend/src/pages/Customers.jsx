@@ -51,7 +51,7 @@ const Customers = () => {
       setCurrentCustomer(null);
       setFormData({ 
         Name: '', Email: '', Phone: '', 
-        Address: { street: '', ward: '', district: '', city: '' }, 
+        Address: { Street: '', Ward: '', District: '', City: '' }, 
         TotalOrders: 0 
       });
     }
@@ -102,6 +102,7 @@ const Customers = () => {
                 <th className="py-3 px-4">Tên</th>
                 <th className="py-3 px-4">Email</th>
                 <th className="py-3 px-4">SĐT</th>
+                <th className="py-3 px-4">Địa chỉ</th>
                 <th className="py-3 px-4">Phân loại (K-Means)</th>
                 <th className="py-3 px-4 text-center">Thao tác</th>
               </tr>
@@ -112,6 +113,9 @@ const Customers = () => {
                   <td className="py-3 px-4 font-medium text-gray-800">{c.Name}</td>
                   <td className="py-3 px-4 text-gray-600">{c.Email}</td>
                   <td className="py-3 px-4 text-gray-600">{c.Phone}</td>
+                  <td className="py-3 px-4 text-gray-600 text-sm">
+                    {c.Address ? `${c.Address.Street}, ${c.Address.Ward}, ${c.Address.District}, ${c.Address.City}` : 'N/A'}
+                  </td>
                   <td className="py-3 px-4">
                     {segmentation[c.Id] ? (
                       <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ring-1 ring-inset ${
@@ -137,21 +141,37 @@ const Customers = () => {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded max-w-md w-full">
-            <h3 className="text-xl mb-4">{currentCustomer ? 'Sửa' : 'Thêm'}</h3>
-            <form onSubmit={handleSave}>
-              <label>Họ tên</label>
-              <input required className="w-full border p-2 mb-2" value={formData.Name} onChange={e=>setFormData({...formData, Name: e.target.value})} />
-              <label>Email</label>
-              <input required type="email" className="w-full border p-2 mb-2" value={formData.Email} onChange={e=>setFormData({...formData, Email: e.target.value})} />
-              <label>SĐT</label>
-              <input className="w-full border p-2 mb-2" value={formData.Phone} onChange={e=>setFormData({...formData, Phone: e.target.value})} />
-              <label>Địa chỉ (Thành phố)</label>
-              <input className="w-full border p-2 mb-4" value={formData.Address.city} onChange={e=>setFormData({...formData, Address: { ...formData.Address, city: e.target.value }})} />
-              <div className="flex justify-end">
-                <button type="button" onClick={()=>setIsModalOpen(false)} className="mr-4">Hủy</button>
-                <button type="submit" className="bg-indigo-600 text-white px-4 py-2 rounded">Lưu</button>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
+          <div className="bg-white p-8 rounded-3xl max-w-lg w-full shadow-2xl">
+            <h3 className="text-2xl font-black mb-6 text-gray-800">{currentCustomer ? 'Sửa thông tin' : 'Thêm khách hàng'}</h3>
+            <form onSubmit={handleSave} className="space-y-1">
+              <label className="text-sm font-bold text-gray-700">Họ tên</label>
+              <input required className="w-full border rounded-xl p-3 mb-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Name} onChange={e=>setFormData({...formData, Name: e.target.value})} />
+              <label className="text-sm font-bold text-gray-700">Email</label>
+              <input required type="email" className="w-full border rounded-xl p-3 mb-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Email} onChange={e=>setFormData({...formData, Email: e.target.value})} />
+              <label className="text-sm font-bold text-gray-700">SĐT</label>
+              <input className="w-full border rounded-xl p-3 mb-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Phone} onChange={e=>setFormData({...formData, Phone: e.target.value})} />
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div>
+                  <label className="text-sm font-bold text-gray-700">Đường</label>
+                  <input className="w-full border rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Address.Street} onChange={e=>setFormData({...formData, Address: { ...formData.Address, Street: e.target.value }})} />
+                </div>
+                <div>
+                  <label className="text-sm font-bold text-gray-700">Phường/Xã</label>
+                  <input className="w-full border rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Address.Ward} onChange={e=>setFormData({...formData, Address: { ...formData.Address, Ward: e.target.value }})} />
+                </div>
+                <div>
+                  <label className="text-sm font-bold text-gray-700">Quận/Huyện</label>
+                  <input className="w-full border rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Address.District} onChange={e=>setFormData({...formData, Address: { ...formData.Address, District: e.target.value }})} />
+                </div>
+                <div>
+                  <label className="text-sm font-bold text-gray-700">Thành phố</label>
+                  <input className="w-full border rounded-xl p-3 bg-gray-50 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" value={formData.Address.City} onChange={e=>setFormData({...formData, Address: { ...formData.Address, City: e.target.value }})} />
+                </div>
+              </div>
+              <div className="flex justify-end space-x-3 mt-6">
+                <button type="button" onClick={()=>setIsModalOpen(false)} className="px-6 py-3 font-bold text-gray-500 hover:text-gray-700 transition-colors">Hủy</button>
+                <button type="submit" className="bg-indigo-600 text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all">Lưu thay đổi</button>
               </div>
             </form>
           </div>

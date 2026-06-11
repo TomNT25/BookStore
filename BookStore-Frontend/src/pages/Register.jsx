@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { createCustomer, getCustomers } from '../services/api';
+import api, { createCustomer } from '../services/api';
 import { User, Mail, Phone, MapPin, ArrowLeft } from 'lucide-react';
 
 const Register = () => {
@@ -13,7 +13,8 @@ const Register = () => {
     Street: '',
     Ward: '',
     District: '',
-    City: ''
+    City: '',
+    Password: ''
   });
 
   const handleSubmit = async (e) => {
@@ -21,34 +22,41 @@ const Register = () => {
     setLoading(true);
 
     try {
-      const res = await getCustomers();
-      const existing = res.data.find(c => c.Email.toLowerCase() === formData.Email.toLowerCase());
+      const userPayload = {
+        Username: formData.Email,
+        Password: formData.Password,
+        Role: 'customer'
+      };
       
-      if (existing) {
-        alert("Email này đã được sử dụng. Vui lòng sử dụng email khác hoặc Đăng nhập.");
-        setLoading(false);
-        return;
-      }
+      const userRes = await api.post('/users/register', userPayload);
+      const newUser = userRes.data;
 
       const customerPayload = {
         Name: formData.Name,
         Email: formData.Email,
         Phone: formData.Phone,
         Address: {
-          street: formData.Street,
-          ward: formData.Ward,
-          district: formData.District,
-          city: formData.City
+          Street: formData.Street,
+          Ward: formData.Ward,
+          District: formData.District,
+          City: formData.City
         },
         LoyaltyPoints: 0,
-        TotalOrders: 0
+        TotalOrders: 0,
+        UserId: newUser.Id
       };
 
       const createRes = await createCustomer(customerPayload);
+      const newCustomer = createRes.data;
+
+      await api.put(`/users/${newUser.Id}`, {
+        ...newUser,
+        CustomerId: newCustomer.Id
+      });
       
       localStorage.setItem('customerIdentity', JSON.stringify({
         ...customerPayload,
-        Id: createRes.data.Id 
+        Id: newCustomer.Id 
       }));
 
       alert("Đăng ký tài khoản thành công!");
@@ -114,8 +122,8 @@ const Register = () => {
             </div>
 
             <div className="col-span-2">
-              <label className="block text-sm font-bold text-gray-700 mb-1">Tỉnh/Thành phố</label>
-              <input required value={formData.City} onChange={e=>setFormData({...formData, City: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" />
+              <label className="block text-sm font-bold text-gray-700 mb-1">Mật khẩu</label>
+              <input required type="password" value={formData.Password} onChange={e=>setFormData({...formData, Password: e.target.value})} className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition-all" />
             </div>
           </div>
 

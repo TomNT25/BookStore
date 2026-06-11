@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ArrowRight } from 'lucide-react';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('');
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (localStorage.getItem('adminToken')) {
+      navigate('/');
+    }
+  }, []);
 
   const handleLogin = (e) => {
     e.preventDefault();

@@ -125,9 +125,9 @@ const Dashboard = () => {
 
         <div className="space-y-6">
           <h3 className="text-xl font-bold text-gray-800 mb-2">Thao tác nhanh</h3>
-          <QuickActionCard title="Quản lý Đơn hàng" description="Xử lý đơn hàng mới hôm nay" to="/orders" 
+          <QuickActionCard title="Quản lý Đơn hàng" description="Xử lý đơn hàng mới hôm nay" to="/admin/orders" 
             bgColor="bg-gradient-to-br from-blue-50 to-indigo-50" textColor="text-indigo-800" />
-          <QuickActionCard title="Nhập Sách Mới" description="Thêm sản phẩm vào kho" to="/books" 
+          <QuickActionCard title="Nhập Sách Mới" description="Thêm sản phẩm vào kho" to="/admin/books" 
             bgColor="bg-gradient-to-br from-emerald-50 to-teal-50" textColor="text-emerald-800" />
         </div>
       </div>

@@ -29,6 +29,10 @@ public class Customer
 
     [BsonElement("totalOrders")]
     public int TotalOrders { get; set; }
+
+    [BsonElement("userId")]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string? UserId { get; set; }
 }
 
 public class CustomerAddress
