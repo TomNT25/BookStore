@@ -19,6 +19,17 @@ public class OrdersController : ControllerBase
     public async Task<List<Order>> Get() =>
         await _bookStoreService.GetOrdersAsync();
 
+    [HttpGet("customer/{email}")]
+    public async Task<List<Order>> GetByCustomerEmail(string email)
+    {
+        var allOrders = await _bookStoreService.GetOrdersAsync();
+        return allOrders
+            .Where(o => o.Customer != null &&
+                        o.Customer.Email.Equals(email, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(o => o.CreatedAt)
+            .ToList();
+    }
+
     [HttpGet("{id:length(24)}")]
     public async Task<ActionResult<Order>> Get(string id)
     {

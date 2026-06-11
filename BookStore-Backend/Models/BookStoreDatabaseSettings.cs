@@ -10,4 +10,5 @@ public class BookStoreDatabaseSettings
     public string PublishersCollectionName { get; set; } = null!;
     public string CustomersCollectionName { get; set; } = null!;
     public string OrdersCollectionName { get; set; } = null!;
+    public string UsersCollectionName { get; set; } = null!;
 }

@@ -11,14 +11,18 @@ const Orders = () => {
   const [currentOrder, setCurrentOrder] = useState(null);
   const [newStatus, setNewStatus] = useState('');
 
-  useEffect(() => { fetchOrders(); }, []);
-
   const fetchOrders = async () => {
     try {
       const res = await getOrders();
       setOrders(res.data);
-    } catch (e) { console.error(e); } finally { setLoading(false); }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => { fetchOrders(); }, []);
 
   const formatCurrency = (value) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 
@@ -68,7 +72,7 @@ const Orders = () => {
                 <tr key={o.Id} className="border-b hover:bg-gray-50">
                   <td className="py-3 text-xs font-mono text-gray-500">{o.Id.substring(0, 8)}...</td>
                   <td>{new Date(o.CreatedAt).toLocaleDateString('vi-VN')}</td>
-                  <td className="font-medium">{o.Customer?.FullName}</td>
+                  <td className="font-medium">{o.Customer?.Email || o.Customer?.Name || 'Khách vãng lai'}</td>
                   <td className="font-bold text-gray-800">{formatCurrency(o.TotalAmount)}</td>
                   <td>
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(o.Status)}`}>

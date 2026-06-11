@@ -32,11 +32,17 @@ export const updatePublisher = (id, data) => api.put(`/publishers/${id}`, data);
 export const deletePublisher = (id) => api.delete(`/publishers/${id}`);
 
 export const getOrders = () => api.get('/orders');
+export const getOrdersByCustomerEmail = (email) => api.get(`/orders/customer/${encodeURIComponent(email)}`);
 export const createOrder = (data) => api.post('/orders', data);
 export const updateOrder = (id, data) => api.put(`/orders/${id}`, data);
 export const deleteOrder = (id) => api.delete(`/orders/${id}`);
 export const updateOrderStatus = (id, status) => api.put(`/orders/${id}/status`, `"${status}"`, {
   headers: { 'Content-Type': 'application/json' }
 });
+
+export const getCustomerSegmentation = () => api.get('/analysis/segmentation');
+
+export const registerUser = (data) => api.post('/users/register', data);
+export const loginUser = (data) => api.post('/users/login', data);
 
 export default api;
