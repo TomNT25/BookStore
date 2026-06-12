@@ -84,7 +84,7 @@ const Checkout = () => {
         TotalAmount: totalPrice,
         Status: 'pending',
         CreatedAt: new Date().toISOString(),
-        Address: {
+        ShippingAddress: {
           Street: formData.Street,
           Ward: formData.Ward,
           District: formData.District,

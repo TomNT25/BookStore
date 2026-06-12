@@ -1,0 +1,45 @@
+1. Ngôn ngữ & Công nghệ sử dụng
+Backend: Sử dụng C# chạy trên nền tảng ASP.NET Core Web API (version 8.0).
+Frontend: Sử dụng JavaScript với thư viện React (được khởi tạo bằng Vite), kết hợp với thư viện CSS Tailwind CSS để thiết kế giao diện và Lucide-react cho các icon.
+DevOps / Cấu hình: Sử dụng Docker (Dockerfile và docker-compose.yml) để đóng gói môi trường.
+2. Thuật toán nổi bật
+Trong dự án này, thuật toán nổi bật nhất nằm ở phần phân tích hành vi khách hàng phục vụ cho môn học Khai phá dữ liệu (Data Mining):
+
+Thuật toán K-Means Clustering (Phân cụm K-Means):
+Mục đích: Phân loại khách hàng dựa trên mô hình RFM (Recency, Frequency, Monetary).
+Recency (R - Độ gần đây): Số ngày kể từ đơn đặt hàng gần nhất.
+Frequency (F - Tần suất): Tổng số đơn hàng đã đặt.
+Monetary (M - Giá trị tiền tệ): Tổng số tiền khách hàng đã chi tiêu.
+Cách thức hoạt động trong code (BookStoreService.cs):
+Tính toán các chỉ số R, F, M cho từng khách hàng.
+Chuẩn hóa dữ liệu (R chia cho 365, F chia cho 10, M chia cho 1,000,000) để đảm bảo các thang đo không bị lệch.
+Phân cụm với $K = 2$ bằng cách tính khoảng cách Euclid từ các điểm dữ liệu đến các tâm cụm (centroids) và cập nhật liên tục tâm cụm qua các vòng lặp (tối đa 100 lần) cho tới khi hội tụ.
+Gán nhãn khách hàng thành 2 nhóm: "Tiềm năng" (nếu doanh thu mang lại lớn hơn trung bình) hoặc "Cần chăm sóc".
+3. Cơ sở dữ liệu (Database)
+Dự án sử dụng hệ quản trị cơ sở dữ liệu MongoDB (NoSQL / Document-oriented DB).
+Cấu trúc lưu trữ: Dữ liệu được tổ chức dưới dạng các tài liệu JSON (BSON) phi cấu trúc. Điều này cho phép nhúng (embed) các tài liệu con trực tiếp thay vì liên kết bảng phức tạp:
+books: Thông tin sách.
+authors: Thông tin tác giả.
+categories: Danh mục/Thể loại sách.
+publishers: Nhà xuất bản.
+customers: Thông tin khách hàng, có nhúng trực tiếp đối tượng địa chỉ (CustomerAddress).
+orders: Đơn hàng, có nhúng trực tiếp thông tin khách mua hàng (OrderCustomer), danh sách chi tiết các mặt hàng mua (OrderItem) và địa chỉ giao hàng (ShippingAddress).
+users: Tài khoản đăng nhập hệ thống.
+4. Các chức năng chính của ứng dụng
+Hệ thống được chia làm 2 phân hệ rõ rệt:
+
+A. Phân hệ Cửa hàng (Client Storefront)
+Xem danh sách & Tìm kiếm sách: Khách hàng có thể duyệt danh sách các đầu sách đang bán.
+Đăng ký / Đăng nhập: Đăng ký tài khoản và tích điểm dựa trên lịch sử mua hàng.
+Giỏ hàng (Cart): Thêm sách vào giỏ hàng, cập nhật số lượng trực tiếp.
+Đặt hàng (Checkout): Nhập địa chỉ giao hàng, chọn phương thức thanh toán (COD, Momo, Banking) để tạo đơn hàng mới.
+Lịch sử đơn hàng (My Orders): Khách hàng có thể theo dõi danh sách các đơn hàng đã đặt kèm trạng thái xử lý.
+
+B. Phân hệ Quản trị (Admin Panel Dashboard)
+Trang Dashboard thống kê:
+Tổng số lượng Sách, Đơn hàng, Khách hàng và doanh thu thực tế.
+Hiển thị biểu đồ phân cụm khách hàng RFM Segmentation (sử dụng thuật toán K-Means ở trên) để giúp admin đưa ra chính sách khuyến mãi phù hợp.
+Quản lý Sách (CRUD Books): Thêm mới sách, sửa thông tin, giá bán, số lượng tồn kho và xóa sách.
+Quản lý Thể loại & Tác giả (CRUD Categories / Authors): Quản lý phân loại sách và thông tin tác giả.
+Quản lý Đơn hàng (CRUD Orders): Xem chi tiết đơn hàng, cập nhật trạng thái đơn hàng (Chờ xử lý, Đang giao, Đã giao, Đã hủy) hoặc xóa đơn hàng.
+Quản lý Khách hàng: Xem hồ sơ khách hàng, số điểm tích lũy và số đơn hàng họ đã mua.
